@@ -1,0 +1,117 @@
+﻿@model List<SV22T1020271.Shop.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Xác nhận đặt hàng";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-controller="Cart" asp-action="Index">Giỏ hàng</a></li>
+                    <li class="breadcrumb-item active">Thanh toán</li>
+                </ol>
+            </nav>
+            <h3 class="fw-bold mb-4"><i class="bi bi-credit-card-2-front"></i> Xác nhận đơn hàng</h3>
+        </div>
+    </div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-warning">
+            Giỏ hàng của bạn đang trống. <a asp-controller="Home" asp-action="Index">Quay lại mua sắm ngay!</a>
+        </div>
+    }
+    else
+    {
+        <form asp-controller="Order" asp-action="PlaceOrder" method="post">
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+                        <div class="card-header bg-dark text-white py-3">
+                            <h5 class="card-title mb-0">Sản phẩm trong đơn hàng</h5>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Sản phẩm</th>
+                                        <th class="text-center">Số lượng</th>
+                                        <th class="text-end">Thành tiền</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <img src="~/images/products/@(string.IsNullOrEmpty(item.Photo) ? "nophoto.png" : item.Photo)"
+                                                         style="width: 50px; height: 50px; object-fit: contain;" class="me-3 border rounded"
+                                                         onerror="this.src='/images/nophoto.png'" />
+                                                    <span class="fw-bold">@item.ProductName</span>
+                                                </div>
+                                            </td>
+                                            <td class="text-center">x @item.Quantity</td>
+                                            <td class="text-end">@item.TotalPrice.ToString("N0") <small>đ</small></td>
+                                        </tr>
+                                    }
+                                </tbody>
+                                <tfoot>
+                                    <tr class="table-light">
+                                        <td colspan="2" class="text-end fw-bold py-3">TỔNG CỘNG:</td>
+                                        <td class="text-end fw-bold text-danger fs-5 py-3">
+                                            @Model.Sum(x => x.TotalPrice).ToString("N0") đ
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card shadow-sm border-0 rounded-3 pt-2">
+                        <div class="card-body">
+                            <h5 class="card-title fw-bold mb-3">Thông tin giao hàng</h5>
+                            
+                            <div class="mb-3">
+                                <label class="form-label small text-muted">Địa chỉ nhận hàng</label>
+                                <textarea name="deliveryAddress" class="form-control" rows="2"
+                                          placeholder="Số nhà, tên đường, phường/xã..." required></textarea>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label small text-muted">Tỉnh / Thành phố</label>
+                                <select name="deliveryProvince" class="form-select select2" required>
+                                    <option value="">-- Chọn Tỉnh/Thành phố --</option>
+                                    @if (ViewBag.Provinces != null)
+                                    {
+                                        foreach (var p in (List<Province>)ViewBag.Provinces)
+                                        {
+                                            <option value="@p.ProvinceName">@p.ProvinceName</option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="alert alert-info small border-0 shadow-none">
+                                <i class="bi bi-info-circle me-1"></i>
+                                Vui lòng kiểm tra kỹ thông tin trước khi đặt hàng.
+                            </div>
+
+                            <button type="submit" class="btn btn-success w-100 py-3 fw-bold shadow-sm">
+                                <i class="bi bi-bag-check-fill me-2"></i> XÁC NHẬN ĐẶT HÀNG
+                            </button>
+                            
+                            <a asp-controller="Cart" asp-action="Index" class="btn btn-link w-100 text-muted mt-2 text-decoration-none small">
+                                Quay lại giỏ hàng
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    }
+</div>

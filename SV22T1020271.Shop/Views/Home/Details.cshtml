@@ -1,0 +1,24 @@
+﻿@model SV22T1020271.Shop.Models.Product
+
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <div class="col-md-6">
+            <div style="height:400px; background-color:#eaeaea; display:flex; align-items:center; justify-content:center; border-radius: 8px;" class="shadow-sm">
+                <span class="text-secondary fs-4"><i class="bi bi-image"></i> Ảnh minh họa</span>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <h2 class="fw-bold">@Model.ProductName</h2>
+            <p class="text-danger fs-2 fw-bold">@Model.Price.ToString("N0") VNĐ</p>
+            
+            <p class="text-muted fs-5 mt-3">Thông tin chi tiết về sản phẩm này đang được cập nhật. Vui lòng liên hệ cửa hàng để biết thêm chi tiết.</p>
+            
+            <hr class="my-4">
+            <div class="d-grid gap-3">
+                <button class="btn btn-primary btn-lg fw-bold">Thêm vào giỏ hàng</button>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-lg">Quay lại trang chủ</a>
+            </div>
+        </div>
+    </div>
+</div>

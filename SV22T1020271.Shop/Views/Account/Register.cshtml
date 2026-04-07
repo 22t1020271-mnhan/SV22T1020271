@@ -1,0 +1,191 @@
+﻿@model SV22T1020271.Shop.Models.Customer
+@{
+    ViewBag.Title = "Đăng ký tài khoản mới";
+}
+
+<style>
+    /* Chứa toàn bộ nền và form full màn hình */
+    .register-wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 9999;
+        background: url('https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=1920') no-repeat center center;
+        background-size: cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.4);
+        padding: 20px;
+    }
+    /* Thanh điều hướng nổi phía trên */
+    .top-nav-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%);
+        z-index: 10000;
+    }
+    /* CSS hiệu ứng Glassmorphism */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        width: 100%;
+        max-width: 600px;
+        /* Thêm max-height và overflow-y để form không bị tràn ra ngoài màn hình nếu quá dài */
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .form-control-lg, .form-select-lg {
+        border-radius: 10px;
+        font-size: 1rem;
+        padding: 12px 15px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #333;
+    }
+    
+    /* Ẩn scrollbar của thẻ card cho đẹp (tùy chọn) */
+    .glass-card::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .glass-card::-webkit-scrollbar-thumb {
+        background-color: rgba(0,0,0,0.2);
+        border-radius: 10px;
+    }
+</style>
+
+<div class="register-wrapper">
+    <div class="top-nav-overlay">
+        <div class="d-flex align-items-center">
+            <a href="/" class="btn btn-light rounded-pill fw-bold shadow-sm me-3 px-4">
+                🏠 Trang chủ
+            </a>
+            <h4 class="text-white fw-bold mb-0" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.6);">CONGNGHE.Shop</h4>
+        </div>
+        <div class="d-flex align-items-center">
+            <a href="/Cart" class="btn btn-light rounded-pill fw-bold shadow-sm me-3 px-4">
+                🛒 Giỏ hàng (0)
+            </a>
+            <a asp-action="Login" class="btn btn-light rounded-pill fw-bold shadow-sm px-4">
+                Đăng nhập
+            </a>
+        </div>
+    </div>
+    
+    <div class="card glass-card">
+        <div class="card-header bg-primary text-white text-center" style="border-top-left-radius: 20px; border-top-right-radius: 20px; position: sticky; top: 0; z-index: 10;">
+            <h4 class="mb-0 py-2 fw-bold">ĐĂNG KÝ TÀI KHOẢN MỚI</h4>
+        </div>
+        
+        <div class="card-body p-4">
+            @* Hiển thị lỗi từ ModelState (Bao gồm lỗi SQL nếu có) *@
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger rounded shadow-sm">
+                    @Html.ValidationSummary(false, "", new { @class = "mb-0" })
+                </div>
+            }
+            <form asp-action="Register" method="post" id="registerForm">
+                @Html.AntiForgeryToken()
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Họ tên khách hàng</label>
+                        <input asp-for="CustomerName" class="form-control form-control-lg" placeholder="VD: Nguyễn Văn A" required />
+                        <span asp-validation-for="CustomerName" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Số điện thoại</label>
+                        <input asp-for="Phone" type="tel" class="form-control form-control-lg" placeholder="09xxxxxxxx" />
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Địa chỉ Email (Tài khoản)</label>
+                    <input asp-for="Email" type="email" class="form-control form-control-lg" placeholder="email@example.com" required />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Địa chỉ & Tỉnh/Thành</label>
+                    <div class="row">
+                        <div class="col-md-7 mb-3 mb-md-0">
+                            <input asp-for="Address" class="form-control form-control-lg" placeholder="Số nhà, tên đường..." required />
+                            <span asp-validation-for="Address" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-5">
+                            <select asp-for="Province" class="form-select form-select-lg" required>
+                                <option value="">-- Chọn Tỉnh --</option>
+                                @if (ViewBag.Provinces != null)
+                                {
+                                    foreach (var p in ViewBag.Provinces)
+                                    {
+                                        <option value="@p.ProvinceName">@p.ProvinceName</option>
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="Province" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Mật khẩu</label>
+                        <input asp-for="Password" id="Password" type="password" class="form-control form-control-lg" required placeholder="Nhập mật khẩu..." />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label">Xác nhận mật khẩu</label>
+                        <input name="confirmPassword" id="confirmPassword" type="password" class="form-control form-control-lg" required placeholder="Nhập lại mật khẩu..." />
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold shadow">
+                    TẠO TÀI KHOẢN NGAY
+                </button>
+            </form>
+        </div>
+        
+        <div class="card-footer text-center bg-transparent border-0 pb-4">
+            <a asp-action="Login" class="text-decoration-none fw-bold text-primary">
+                Đã có tài khoản? Đăng nhập ngay
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", function (e) {
+            var pass = document.getElementById("Password").value;
+            var confirmPass = document.getElementById("confirmPassword").value;
+
+            if (pass !== confirmPass) {
+                // Chặn không cho form gửi đi
+                e.preventDefault();
+                alert("Lỗi: Xác nhận mật khẩu không khớp. Vui lòng nhập lại!");
+                // Xóa ô xác nhận mật khẩu và đặt con trỏ chuột vào đó
+                document.getElementById("confirmPassword").value = "";
+                document.getElementById("confirmPassword").focus();
+            }
+        });
+    </script>
+}

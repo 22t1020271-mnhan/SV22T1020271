@@ -1,0 +1,36 @@
+﻿@model SV22T1020271.Models.Sales.Order
+@{
+    ViewBag.Title = "Giao hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="box box-primary" style="max-width: 600px; margin: 20px auto;">
+    <div class="box-header with-border text-bg-info">
+        <h3 class="box-title">Chọn người giao hàng</h3>
+    </div>
+
+    <form action="~/Order/Shipping/@Model.OrderID" method="post">
+        <div class="box-body">
+            <div class="row">
+                <div class="col-12">
+                    <label class="form-label">Người giao hàng</label>
+                    <select class="form-select" name="shipperID">
+                        <option value="0">-- Chọn người giao hàng ---</option>
+                        <option value="1">Giao hàng Tiết kiệm</option>
+                        <option value="2">Tín Thành</option>
+                        <option value="3">Viettel Express</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="box-footer text-right">
+            <button type="submit" class="btn btn-primary">
+                <i class="fa fa-bicycle"></i> Giao hàng
+            </button>
+            <a href="~/Order/Detail/@Model.OrderID" class="btn btn-default">
+                Đóng
+            </a>
+        </div>
+    </form>
+</div>

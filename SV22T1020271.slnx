@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="D:/laptrinhweb/SV22T1020271/SV22T1020271/SV22T1020271.Admin/SV22T1020271.Admin.csproj" />
+  <Project Path="D:/laptrinhweb/SV22T1020271/SV22T1020271/SV22T1020271.Shop/SV22T1020271.Shop.csproj" />
+  <Project Path="SV22T1020271.BusinessLayers/SV22T1020271.BusinessLayers.csproj" />
+  <Project Path="SV22T1020271.DataLayer/SV22T1020271.DataLayers.csproj" />
+  <Project Path="SV22T1020271.DomainModels/SV22T1020271.DomainModels.csproj" />
+  <Project Path="SV22T1020271.Models/SV22T1020271.Models.csproj" />
+</Solution>

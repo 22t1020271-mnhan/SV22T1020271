@@ -1,0 +1,114 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập";
+}
+
+<style>
+    /* Chứa toàn bộ nền và form */
+    .login-wrapper {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 9999;
+        background: url('https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=1920') no-repeat center center;
+        background-size: cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: inset 0 0 0 2000px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Thanh điều hướng nổi phía trên */
+    .top-nav-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        /* Tạo hiệu ứng gradient tối nhẹ từ trên xuống để chữ dễ đọc hơn */
+        background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 100%);
+        z-index: 10000;
+    }
+
+    /* Form đăng nhập trong suốt */
+    .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        width: 100%;
+        max-width: 450px;
+    }
+
+    /* Bỏ dấu chấm đen của danh sách lỗi mặc định */
+    .validation-summary-errors ul {
+        list-style-type: none;
+        padding-left: 0;
+        margin-bottom: 0;
+    }
+</style>
+
+<div class="login-wrapper">
+    
+    <div class="top-nav-overlay">
+        <div class="d-flex align-items-center">
+            <a href="/" class="btn btn-light rounded-pill fw-bold shadow-sm me-3 px-4">
+                🏠 Trang chủ
+            </a>
+            <h4 class="text-white fw-bold mb-0" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.6);">CONGNGHE.Shop</h4>
+        </div>
+
+        <div class="d-flex align-items-center">
+            <a href="/Cart" class="btn btn-light rounded-pill fw-bold shadow-sm me-3 px-4">
+                🛒 Giỏ hàng (0)
+            </a>
+            <a asp-action="Register" class="btn btn-light rounded-pill fw-bold shadow-sm px-4">
+                Đăng ký
+            </a>
+        </div>
+    </div>
+
+    <div class="card glass-card">
+        <div class="card-header bg-success text-white text-center" style="border-top-left-radius: 20px; border-top-right-radius: 20px;">
+            <h4 class="mb-0 py-2 fw-bold">ĐĂNG NHẬP HỆ THỐNG</h4>
+        </div>
+        
+        <div class="card-body p-4">
+            
+            @* ĐÃ SỬA: Dùng ModelState để nhận thông báo lỗi từ Controller thay vì ViewBag *@
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger text-center shadow-sm mb-4" style="border-radius: 15px; font-weight: 500;">
+                    @Html.ValidationSummary(true, "")
+                </div>
+            }
+
+            <form asp-action="Login" method="post">
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-dark">Email đăng nhập</label>
+                    <input name="email" type="email" class="form-control form-control-lg rounded-pill" required placeholder="Nhập email của bạn..." />
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-dark">Mật khẩu</label>
+                    <input name="password" type="password" class="form-control form-control-lg rounded-pill" required placeholder="Nhập mật khẩu..." />
+                </div>
+                
+                <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill fw-bold shadow">
+                    ĐĂNG NHẬP
+                </button>
+            </form>
+        </div>
+        
+        <div class="card-footer text-center bg-transparent border-0 pb-4">
+            <a asp-action="Register" class="text-decoration-none fw-bold text-success" style="font-size: 1.05rem;">
+                Chưa có tài khoản? Đăng ký ngay
+            </a>
+        </div>
+    </div>
+</div>

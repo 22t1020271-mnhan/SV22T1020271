@@ -1,0 +1,76 @@
+﻿@using System.Linq
+@model IEnumerable<SV22T1020271.Shop.Models.Product>
+
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="bg-dark text-white py-5 mb-4 w-100">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold">CONGNGHE.SHOP</h1>
+        <p class="lead">Nâng tầm phong cách cá nhân với những lựa chọn tinh tế</p>
+        <div class="d-flex justify-content-center gap-4 mt-3 small opacity-75">
+            <span>Chính hãng 100%</span>
+            <span>|</span>
+            <span>Giao hàng toàn quốc</span>
+            <span>|</span>
+            <span>Đổi trả trong 7 ngày</span>
+        </div>
+    </div>
+</div>
+
+<div class="container mb-5">
+    <div class="bg-light p-3 rounded d-flex justify-content-center" style="background-color: #f4f5f7 !important;">
+        <form asp-controller="Home" asp-action="Index" method="get" class="d-flex align-items-center gap-2 flex-wrap">
+            
+            <input type="text" name="searchName" value="@ViewBag.SearchName" class="form-control" placeholder="Tên sản phẩm..." style="width: 180px;">
+            
+            <select name="categoryId" asp-items="ViewBag.Categories" class="form-select" style="width: 180px;">
+                <option value="">- Danh mục -</option>
+            </select>
+
+            <span class="fw-bold ms-3" style="font-size: 0.95rem;">Phân khúc giá:</span>
+            
+            <input type="number" name="minPrice" value="@ViewBag.MinPrice" class="form-control" placeholder="Từ (VNĐ)" style="width: 130px;">
+            
+            <input type="number" name="maxPrice" value="@ViewBag.MaxPrice" class="form-control" placeholder="Đến (VNĐ)" style="width: 130px;">
+
+            <button type="submit" class="btn btn-primary fw-bold px-3 ms-2">Tìm kiếm</button>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-light bg-white border px-3">Xóa</a>
+            
+        </form>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+        @if (Model != null && Model.Count() > 0)
+        {
+            foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div style="height:220px; background-color:#eaeaea; display:flex; align-items:center; justify-content:center; border-radius: 8px 8px 0 0; overflow:hidden;">
+                            <img src="~/images/products/@item.Photo" alt="@item.ProductName" style="max-width: 100%; max-height: 100%; object-fit: contain;" onerror="this.src='/images/nophoto.png'" />
+                        </div>
+                        <div class="card-body text-center">
+                            <h6 class="card-title text-truncate" title="@item.ProductName">@item.ProductName</h6>
+                            <p class="card-text text-danger fw-bold mb-3">@item.Price.ToString("N0") đ</p>
+                            
+                            <div class="d-flex gap-2">
+                                <a asp-action="Details" asp-route-id="@item.ProductID" class="btn btn-sm btn-primary w-50">Chi tiết</a>
+                                <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@item.ProductID" class="btn btn-sm btn-outline-dark w-50">Vào giỏ</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center text-muted mt-5 mb-5">
+                <p>Không có sản phẩm nào phù hợp với bộ lọc của bạn.</p>
+            </div>
+        }
+    </div>
+</div>

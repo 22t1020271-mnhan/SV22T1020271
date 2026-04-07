@@ -1,0 +1,84 @@
+﻿@model SV22T1020271.Models.Sales.OrderSearchInput
+
+@{
+    ViewBag.Title = "Quản lý Đơn hàng";
+}
+
+@section PageToolBar {
+    <a href="~/Order/Create" class="btn btn-primary">
+        <i class="bi bi-plus-circle me-1"></i>
+        Lập đơn hàng mới
+    </a>
+}
+
+<div class="card mb-3">
+    <div class="card-body">
+        <form id="formSearch"
+              method="get"
+              action="~/Order/Search"
+              data-target="searchResult"
+              onsubmit="paginationSearch(event, this, 1)">
+
+            <input type="hidden" name="PageSize" value="@Model.PageSize" />
+
+            <div class="row g-2">
+                <div class="col-md-3">
+                    <label class="form-label">Trạng thái đơn hàng</label>
+                    <select id="statusSelect" name="Status" class="form-select">
+                        <option value="0" selected="@((int)Model.Status == 0)">-- Tất cả --</option>
+                        <option value="1" selected="@((int)Model.Status == 1)">Đang chờ duyệt</option>
+                        <option value="2" selected="@((int)Model.Status == 2)">Đã duyệt</option>
+                        <option value="3" selected="@((int)Model.Status == 3)">Đang giao</option>
+                        <option value="4" selected="@((int)Model.Status == 4)">Hoàn tất</option>
+                        <option value="-1" selected="@((int)Model.Status == -1)">Bị hủy</option>
+                        <option value="-2" selected="@((int)Model.Status == -2)">Bị từ chối</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Thời gian lập đơn hàng</label>
+                    <div class="input-group">
+                        <input type="text" name="DateFrom" value="@Model.DateFrom" class="form-control date-picker search-input" placeholder="Từ ngày..." />
+                        <span class="input-group-text">-</span>
+                        <input type="text" name="DateTo" value="@Model.DateTo" class="form-control date-picker search-input" placeholder="...đến ngày" />
+                    </div>
+                </div>
+
+                <div class="col-md-5">
+                    <label class="form-label">Tên khách hàng</label>
+                    <div class="input-group">
+                        <input type="text" name="SearchValue" value="@Model.SearchValue"
+                               class="form-control"
+                               placeholder="Tên khách hàng..." autofocus />
+
+                        <button type="submit" class="btn btn-info d-flex align-items-center">
+                            <i class="bi bi-search me-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="searchResult">
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Tự động tìm kiếm khi trang vừa load xong
+            paginationSearch(null, document.getElementById("formSearch"), @Model.Page);
+
+            // Tự động tìm kiếm khi thay đổi Trạng thái đơn hàng
+            $("#statusSelect").change(function () {
+                $("#formSearch").submit();
+            });
+
+            // Nếu bạn dùng thư viện date-picker, hãy đảm bảo nó trigger sự kiện submit khi chọn ngày
+            $('.date-picker').on('change', function() {
+                $("#formSearch").submit();
+            });
+        });
+    </script>
+}
